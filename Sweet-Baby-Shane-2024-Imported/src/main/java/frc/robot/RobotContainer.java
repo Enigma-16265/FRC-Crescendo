@@ -74,17 +74,17 @@ public class RobotContainer {
 
     // Commands
     // private final ElevatorCommand     elevatorCommand;
-    private final IntakeCommand       intakeCommand;
-    private final IntakePivotCommand  intakePivotCommand;
-    private final ShooterCommand      shooterCommand;
-    private final ShooterPivotCommand shooterPivotCommand;
-    private final IntakeSlowReverseCommand   intakeSlowReverseCommand;
+    // private final IntakeCommand       intakeCommand;
+    // private final IntakePivotCommand  intakePivotCommand;
+    // private final ShooterCommand      shooterCommand;
+    // private final ShooterPivotCommand shooterPivotCommand;
+    // private final IntakeSlowReverseCommand   intakeSlowReverseCommand;
 
     // Driver Triggers
-    private final Trigger m_driveLeftBumperTrigger;
-    private final Trigger m_driverRightBumperTrigger;
+    // private final Trigger m_driveLeftBumperTrigger;
+    // private final Trigger m_driverRightBumperTrigger;
     
-    private final Trigger m_driverAButton;
+    // private final Trigger m_driverAButton;
 
   /**
    * The container for the robot. Contains subsystems, OI devices, and commands.
@@ -114,70 +114,70 @@ public class RobotContainer {
     // );
     // \elevator.setDefaultCommand(elevatorCommand);
 
-    intakeCommand = new IntakeCommand( 
-        intake,
-        () -> {
-          return ( MathUtil.applyDeadband( 
-                    ( m_driverController.getLeftTriggerAxis() - m_driverController.getRightTriggerAxis() ),
-                    OIConstants.kIntakeDeadband ) );
-        },
-        intakePivot
-    );
+  //   intakeCommand = new IntakeCommand( 
+  //       intake,
+  //       () -> {
+  //         return ( MathUtil.applyDeadband( 
+  //                   ( m_driverController.getLeftTriggerAxis() - m_driverController.getRightTriggerAxis() ),
+  //                   OIConstants.kIntakeDeadband ) );
+  //       },
+  //       intakePivot
+  //   );
 
-    intake.setDefaultCommand(intakeCommand);
+  //   intake.setDefaultCommand(intakeCommand);
 
-    intakePivotCommand = new IntakePivotCommand( 
-        intakePivot,
-        () -> {
-          return ( MathUtil.applyDeadband( 
-                    -( m_driverController.getLeftTriggerAxis() - m_driverController.getRightTriggerAxis() ),
-                    OIConstants.kIntakePivotDeadband ) );
-        }
-    );
+  //   intakePivotCommand = new IntakePivotCommand( 
+  //       intakePivot,
+  //       () -> {
+  //         return ( MathUtil.applyDeadband( 
+  //                   -( m_driverController.getLeftTriggerAxis() - m_driverController.getRightTriggerAxis() ),
+  //                   OIConstants.kIntakePivotDeadband ) );
+  //       }
+  //   );
 
-    // intakePivot.setDefaultCommand(intakePivotCommand);
+  //   intakePivot.setDefaultCommand(intakePivotCommand);
 
-    m_driveLeftBumperTrigger = new JoystickButton( m_driverController, XboxController.Button.kLeftBumper.value );
-    m_driveLeftBumperTrigger.onTrue( new IntakePivotLimitCommand( intakePivot, IntakePivotLimitCommand.Behavior.GO ) );
+  //   m_driveLeftBumperTrigger = new JoystickButton( m_driverController, XboxController.Button.kLeftBumper.value );
+  //   m_driveLeftBumperTrigger.onTrue( new IntakePivotLimitCommand( intakePivot, IntakePivotLimitCommand.Behavior.GO ) );
 
-    m_driverRightBumperTrigger = new JoystickButton( m_driverController, XboxController.Button.kRightBumper.value );
-    m_driverRightBumperTrigger.onTrue( new IntakePivotLimitCommand( intakePivot, IntakePivotLimitCommand.Behavior.STOW ) );
+  //   m_driverRightBumperTrigger = new JoystickButton( m_driverController, XboxController.Button.kRightBumper.value );
+  //   m_driverRightBumperTrigger.onTrue( new IntakePivotLimitCommand( intakePivot, IntakePivotLimitCommand.Behavior.STOW ) );
 
-    shooterCommand = new ShooterCommand(
-        shooter,
-        () -> {
+  //   shooterCommand = new ShooterCommand(
+  //       shooter,
+  //       () -> {
 
-          double speed = 0.0;
+  //         double speed = 0.0;
 
-          if (m_mechanicController.getYButton() )
-          {
-            speed = 1.0;
-          }
-          else if ( m_mechanicController.getXButton() )
-          {
-            speed = 0.05;
-          }
-          else if ( m_mechanicController.getAButton() )
-          {
-            speed = -0.05;
-          }
+  //         if (m_mechanicController.getYButton() )
+  //         {
+  //           speed = 1.0;
+  //         }
+  //         else if ( m_mechanicController.getXButton() )
+  //         {
+  //           speed = 0.05;
+  //         }
+  //         else if ( m_mechanicController.getAButton() )
+  //         {
+  //           speed = -0.05;
+  //         }
 
-          return speed;
+  //         return speed;
 
-        }
-    );
-    shooter.setDefaultCommand(shooterCommand);
+  //       }
+  //   );
+  //   shooter.setDefaultCommand(shooterCommand);
 
-    shooterPivotCommand = new ShooterPivotCommand(
-        shooterPivot,
-        () -> MathUtil.applyDeadband( -m_mechanicController.getRightY(), OIConstants.kElevatorDeadband )
-    );
-    shooterPivot.setDefaultCommand( shooterPivotCommand );
+  //   shooterPivotCommand = new ShooterPivotCommand(
+  //       shooterPivot,
+  //       () -> MathUtil.applyDeadband( -m_mechanicController.getRightY(), OIConstants.kElevatorDeadband )
+  //   );
+  //   shooterPivot.setDefaultCommand( shooterPivotCommand );
 
-    intakeSlowReverseCommand = new IntakeSlowReverseCommand( intake );
+  //   intakeSlowReverseCommand = new IntakeSlowReverseCommand( intake );
 
-    m_driverAButton = new JoystickButton( m_driverController, XboxController.Button.kA.value );
-    m_driverAButton.whileTrue( intakeSlowReverseCommand );
+  //   m_driverAButton = new JoystickButton( m_driverController, XboxController.Button.kA.value );
+  //   m_driverAButton.whileTrue( intakeSlowReverseCommand );
     
   }
 
@@ -213,10 +213,10 @@ public class RobotContainer {
       // elevatorHomingCommand.schedule();
 
       Command intakePivotHomingCommand = new IntakePivotHomingCommand( intakePivot );
-      // intakePivotHomingCommand.schedule();
+      intakePivotHomingCommand.schedule();
 
       Command shooterPivotHomingCommand = new ShooterPivotHomingCommand( shooterPivot );
-      //shooterPivotHomingCommand.schedule();
+      shooterPivotHomingCommand.schedule();
   }
 
 }
